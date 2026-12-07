@@ -1,169 +1,130 @@
 {
   "name": "Boaz Aine",
-  "headline": "BIOINFORMATICS · GENOMICS · RESEARCH DATA SCIENCE",
-  "hero_role": "Medical Laboratory Technologist and MSc Bioinformatics student, working across genomics and research data.",
-  "intro": "I bring a medical laboratory science perspective to bioinformatics and data science, connecting biological questions with careful data analysis, genomic methods and reproducible research.",
-  "current_focus": "Bacterial genomics · Antimicrobial resistance · Research data analysis · Reproducible workflows",
-  "expertise": [
-    "Medical laboratory science",
-    "Bacterial genomics",
-    "R & Python",
-    "Research data analysis",
-    "Reproducible workflows"
+  "title": "Medical Laboratory Technologist · MSc Bioinformatics student",
+  "tagline": "Bacterial genomics, antimicrobial resistance and reproducible research data analysis, grounded in clinical laboratory quality practice.",
+  "location": "Uganda",
+  "email": "aine.datascience@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/boaz-aine/",
+  "github": "https://github.com/AineBoaz",
+  "orcid": "0009-0005-9374-7545",
+  "site_url": "https://aineboaz.github.io/boaz-aine-website/",
+  "portrait": "assets/images/boaz-aine-portrait.jpg",
+  "profile": "I work where medical laboratory science meets bioinformatics. Years of laboratory work taught me how specimen quality, standard procedures and documentation decide whether a result can be trusted. I bring the same discipline to computational work: data are checked, analytical decisions are recorded, and findings are read in their biological and public-health context.",
+  "skills": [
+    {
+      "group": "Bioinformatics",
+      "items": ["Read QC and trimming (FastQC, fastp)", "Genome assembly (Shovill, SPAdes, QUAST)", "BLAST identification", "Sequence and multiple alignment", "Phylogenetics"]
+    },
+    {
+      "group": "Data analysis",
+      "items": ["R", "Python (pandas, NumPy)", "Statistical analysis", "Data visualisation", "Machine learning basics"]
+    },
+    {
+      "group": "Modelling",
+      "items": ["Mathematical disease modelling", "Genomic epidemiology and disease modelling"]
+    },
+    {
+      "group": "Workflow",
+      "items": ["Linux and Bash", "Git and GitHub", "R Markdown", "LaTeX", "Jupyter"]
+    },
+    {
+      "group": "Laboratory",
+      "items": ["Molecular diagnostics", "Clinical laboratory practice", "Quality systems (ISO 15189:2022)"]
+    }
   ],
-  "about": "My background in medical laboratory science informs how I approach research data: with attention to quality, context and reliable interpretation.",
-  "about_lead": "I work at the intersection of medical laboratory science, bioinformatics and research data analysis. My laboratory background has shaped a practical, quality-conscious approach to scientific evidence.",
-  "about_text": "Working with laboratory processes has shown me how specimen quality, standard procedures, documentation and quality assurance affect the reliability of results. Those principles remain important as I work with computational methods: data need to be checked, analytical decisions documented, and findings interpreted in their biological and public-health context. My experience includes laboratory quality systems and working with principles associated with ISO 15189:2022.",
-  "about_ambition": "My current focus is developing and applying skills in genomic analysis, statistical methods, R and Python, and reproducible computational workflows. Research interests include bacterial genomics and antimicrobial resistance, pathogen evolution, infectious-disease research, and public-health data science. I want to contribute to African-led research, collaborate across disciplines, and make responsible analytical methods more accessible through project-based support, training and scientific communication.",
   "research_interests": [
     "Antimicrobial resistance and bacterial genomics",
     "Pathogen genomics and phylogenetic analysis",
     "Public-health data science and disease modelling",
-    "Reproducible computational research",
-    "Genomics for infectious-disease research — exploring pathogen variation, transmission and public-health questions"
+    "Reproducible computational research"
   ],
-  "email": "aine.datascience@gmail.com",
-  "linkedin": "https://www.linkedin.com/in/boaz-aine/",
-  "github_username": "AineBoaz",
-  "github_url": "https://github.com/AineBoaz",
-  "portrait": "assets/images/boaz-aine-cutout-optimized.png",
   "services": [
+    "Sequencing QC and genome analysis",
+    "Research data analysis and visualisation",
+    "R, Python and workflow training",
+    "Scientific writing and proposal support"
+  ],
+  "education": [
     {
-      "title": "Bioinformatics & sequence analysis",
-      "description": "Project-scoped support with sequencing-data quality checks, read trimming, genome assembly assessment and interpretation of bioinformatics outputs.",
-      "scope": "Workflow and deliverables agreed for each dataset."
+      "qualification": "MSc Bioinformatics",
+      "institution": "Makerere University, Kampala",
+      "dates": "2025 – 2027",
+      "note": "In progress"
     },
     {
-      "title": "Genomics & comparative analysis",
-      "description": "Support organising genomic comparisons, exploring sequence variation, reviewing annotation outputs and preparing clear summaries of results.",
-      "scope": "Methods depend on organism, data quality and research question."
+      "qualification": "Postgraduate Diploma in Project Planning and Management",
+      "institution": "Team University, Kampala",
+      "dates": "2024 – 2025",
+      "note": ""
     },
     {
-      "title": "Research data analysis",
-      "description": "Data cleaning, exploratory data analysis, descriptive statistics, statistical summaries and interpretation for research datasets.",
-      "scope": "Analysis plan defined before work starts."
+      "qualification": "BSc Medical Laboratory Science",
+      "institution": "Mbarara University of Science and Technology",
+      "dates": "2015 – 2019",
+      "note": ""
+    }
+  ],
+  "experience": [
+    {
+      "role": "Medical Laboratory Technologist",
+      "organisation": "Rear Public Health Laboratory, Uganda",
+      "dates": "2025 – present",
+      "description": "Molecular testing, from sample collection to results, and mentorship of staff during outbreak responses including mpox and COVID-19. Supports bioinformatics and data analysis at the facility."
     },
     {
-      "title": "Data visualisation & reporting",
-      "description": "Clear charts, tables and analytical summaries that help communicate research findings to technical and non-technical audiences.",
-      "scope": "Figures and reports tailored to the intended audience."
+      "role": "Medical Laboratory Technologist",
+      "organisation": "Bombo General Military Hospital, Uganda",
+      "dates": "2020 – 2025",
+      "description": "Routine diagnostic testing, quality control and documentation within a laboratory quality management system aligned to ISO 15189:2022."
+    }
+  ],
+  "training": [
+    {
+      "title": "Advanced Modelling for Bundibugyo Ebola Virus Disease Fellowship",
+      "organisation": "IDEMU · CEPI · Makerere University School of Public Health",
+      "dates": "Nov 2026 – present",
+      "description": "",
+      "url": ""
     },
     {
-      "title": "Public-health data science",
-      "description": "Support exploring surveillance and population-health datasets, identifying trends and preparing evidence-informed summaries.",
-      "scope": "Findings are reported with appropriate limitations."
-    },
-    {
-      "title": "Research methods & study planning",
-      "description": "Practical support refining research questions, aligning objectives with analysis plans and organising reproducible data workflows.",
-      "scope": "Does not replace institutional or ethics review."
-    },
-    {
-      "title": "Scientific writing & technical editing",
-      "description": "Editing and structuring methods, analytical reports, technical documentation and research proposals for clarity and consistency.",
-      "scope": "Authorship, citations and research integrity are maintained."
-    },
-    {
-      "title": "Training & workflow support",
-      "description": "One-to-one or small-group practical sessions in selected bioinformatics, R/Python data analysis and reproducible research workflows.",
-      "scope": "Topics and level agreed in advance."
-    },
-    {
-      "title": "Grant & project proposal support",
-      "description": "Support organising proposal narratives, workplans, methods sections, deliverables and budgets for research or data-focused projects.",
-      "scope": "Funding requirements and eligibility remain the applicant’s responsibility."
-    },
-    {
-      "title": "Data management & reproducibility",
-      "description": "Help organising project files, documenting analysis steps, improving script readability and preparing workflows that others can review.",
-      "scope": "Security and data-sharing rules are agreed before access."
+      "title": "Introduction to Bioinformatics (IBT 2026), 72 contact hours",
+      "organisation": "African Bioinformatics Institute with ACE Uganda · Certificate issued 1 Nov 2026",
+      "dates": "Jul – Oct 2026",
+      "description": "Biological databases, Linux, sequence alignment, multiple sequence alignment, molecular evolution and phylogenetics, and genomics.",
+      "url": "https://lnkd.in/p/d6-SywaY"
     }
   ],
   "projects": [
     {
       "title": "Bacterial genome analysis workflow",
-      "category": "Bioinformatics",
       "status": "Completed",
-      "summary": "A workflow for identifying microorganisms from raw sequencing data. The process includes quality assessment, read trimming, sequence alignment, genome assembly to produce a consensus sequence, and BLAST-based identification.",
-      "methods": [
-        "FastQC",
-        "fastp",
-        "Shovill / SPAdes",
-        "QUAST",
-        "BLAST"
-      ],
-      "github": "https://lnkd.in/p/dk-Zzq9Z",
-      "note": "Project completed and part of the results accessible on my Linkedin account."
+      "summary": "Identifies microorganisms from raw sequencing reads: quality assessment, trimming, alignment, assembly to a consensus sequence and BLAST-based identification.",
+      "tools": ["FastQC", "fastp", "Shovill / SPAdes", "QUAST", "BLAST"],
+      "url": "https://github.com/AineBoaz/ECOLI_AMR_PIPELINE"
     },
     {
-      "title": "Research data analysis workflow",
-      "category": "Data science",
-      "status": "Developing",
-      "summary": "Building a reproducible approach to research data analysis, including data cleaning, exploratory analysis, statistical summaries, visualisation and interpretation.",
-      "methods": [
-        "R",
-        "Python",
-        "Exploratory data analysis",
-        "Data visualisation"
-      ],
-      "github": "https://github.com/AineBoaz",
-      "note": "This entry describes an area of portfolio development, not a completed analysis or published result."
+      "title": "Heart disease data analysis with Python",
+      "status": "In progress",
+      "summary": "Descriptive, comparative and predictive analysis of the UCI Heart Disease dataset in a reproducible notebook workflow.",
+      "tools": ["Python", "pandas", "NumPy", "Statistics", "Machine learning"],
+      "url": "https://github.com/AineBoaz/Heart_Disease_Data_Analysis_project"
     },
     {
-      "title": "Heart Disease Data Analytics with Python",
-      "category": "Data Analytics",
-      "status": "In Progress",
-      "summary": "Analysing the UCI Heart Disease dataset using Python to explore participant characteristics, identify patterns, investigate relationships between variables, and develop predictive models. The project follows a structured, reproducible workflow, progressing from data inspection and descriptive statistics to comparative analysis, statistical investigation, and machine learning.",
-      "methods": [
-        "Python",
-        "Pandas and NumPy",
-        "Statistical Analysis",
-        "Data Visualisation",
-        "Machine Learning",
-        "Jupyter Notebook",
-        "Git and GitHub"
-      ],
-      "github": "https://github.com/AineBoaz/Heart_Disease_Data_Analysis_project",
-      "note": "This is an ongoing learning and portfolio project using the UCI Heart Disease dataset. Initial descriptive analysis has been completed, including age summary statistics and visualisations of age and sex distributions. Comparative analysis, further statistical investigation, and predictive modelling are planned. Findings will be interpreted within the limitations of the dataset; predictive performance will require appropriate model validation."
+      "title": "R Markdown guide for scientists",
+      "status": "Published",
+      "summary": "A practical guide to reproducible reports, from YAML headers to parameterised reports and a full worked example.",
+      "tools": ["R", "R Markdown"],
+      "url": "https://github.com/AineBoaz/R-MARKDOWN-GUIDE"
     }
   ],
   "publications": [
     {
-      "title": "Prevalence, Morphological Classification, And Factors Associated With Anemia Among Pregnant Women Accessing Antenatal Clinic At Itojo Hospital, South Western Uganda.",
-      "date": "2019",
-      "description": "Okia CC, Aine B, Kiiza R, Omuba P, Wagubi R, Muwanguzi E, Apecu RO, Okongo B, Oyet C. Prevalence, Morphological Classification, And Factors Associated With Anemia Among Pregnant Women Accessing Antenatal Clinic At Itojo Hospital, South Western Uganda. Journal of Blood Medicine. 2019;10:351–357.",
-      "status": "Published",
-      "url": "https://doi.org/10.2147/JBM.S216613"
+      "authors": "Okia CC, Aine B, Kiiza R, Omuba P, Wagubi R, Muwanguzi E, Apecu RO, Okongo B, Oyet C",
+      "title": "Prevalence, morphological classification, and factors associated with anemia among pregnant women accessing antenatal clinic at Itojo Hospital, south western Uganda",
+      "journal": "Journal of Blood Medicine",
+      "details": "2019;10:351–357",
+      "doi": "10.2147/JBM.S216613"
     }
   ],
-  "trainings": [
-    {
-      "title": "Advanced Modelling for Bundibugyo Ebola Virus Disease Fellowship",
-      "date": "23rd Nov 2026 - Up to 6 months",
-      "organisation": "IDEMU | CEPI | Makerere University - School of Public Health"
-    },
-    {
-      "title": "IBT 2026 – Bioinformatics Training Course",
-      "date": "July – October 2026 (Three-month online training programme)",
-      "organisation": "African Bioinformatics Institute (ABI), in collaboration with the African Center of Excellence in Bioinformatics & Data Intensive Sciences (ACE), Uganda.",
-      "description": "Completed the Introduction to Bioinformatics 2026 training programme (72 contact hours), organised by the African Bioinformatics Institute (ABI) in partnership with the Afrigen-D African Genomics Data Hub and other African Research Institutes.\n\nThe training covered six core areas: biological databases and resources, Linux, sequence alignment, multiple sequence alignment, molecular evolution and phylogenetics, and genomics.\n\nDeveloped foundational knowledge and practical skills in bioinformatics tools, biological data retrieval, sequence analysis, and genomics, strengthening my capacity to apply computational approaches in biological and biomedical research.",
-      "url": "https://lnkd.in/p/d6-SywaY"
-    }
-  ],
-  "certifications": [
-    {
-      "title": "Introduction to Bioinformatics Training (IBT)",
-      "date": "01 NOV 2026",
-      "issuer": "African Bioinformatics Institute",
-      "verification_url": "https://lnkd.in/p/d6-SywaY"
-    }
-  ],
-  "articles": [
-    {
-      "title": "R MARKDOWN IS A GAMECHANGER FOR SCIENTISTS",
-      "summary": "Learning is continuous, and now R is improving my writing skills because it has several features that make it easy to do all the write-up, analysis, and visualization all at once. \n\nThe most exciting part of the R programming language is R Markdown. \n\nMost scientific reports are written twice.\nOnce as code. Once as prose pasted into Word with numbers retyped by hand, figures exported and dragged in, and a silent prayer that nothing changes before submission.\nR Markdown lets you write them once.\nI put together a Short guide on how to actually use it, from YAML to parameterised reports to a full worked example",
-      "status": "Published",
-      "url": "https://www.linkedin.com/safety/go/?url=https%3A%2F%2Flnkd.in%2Fd22C5nAP&urlhash=sxj0&mt=EuTvk_h2UaEJdK-PfyWWSHbr-KBcLDSwythbD2C4l0-s-dbNWJsVpw9iyDQcbEcCpxhK5eHwTfw6oswSJ-0Vp5Cvx3zG37Od3QHteFzyDr_mo2gl5GWOP2y6WQ&isSdui=true&lipi=urn%3Ali%3Apage%3Ad_flagship3_search_srp_all%3B22n254ctTR%2Bf6wypDUjbUw%3D%3D"
-    }
-  ]
+  "highlight_author": "Aine B"
 }

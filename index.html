@@ -3,143 +3,188 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Boaz Aine is a Medical Laboratory Technologist working across bioinformatics, genomics and research data analysis.">
-  <meta name="theme-color" content="#102a43">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Boaz Aine | Bioinformatics & Genomics">
-  <meta property="og:description" content="Medical laboratory science, bioinformatics, genomics and research data analysis.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Boaz Aine | CV</title>
+  <meta name="description" content="Boaz Aine: Medical Laboratory Technologist · MSc Bioinformatics student. Bacterial genomics, antimicrobial resistance and reproducible research data analysis, grounded in clinical laboratory quality practice.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Boaz Aine | CV">
+  <meta property="og:description" content="Bacterial genomics, antimicrobial resistance and reproducible research data analysis, grounded in clinical laboratory quality practice.">
   <meta property="og:url" content="https://aineboaz.github.io/boaz-aine-website/">
   <meta property="og:image" content="https://aineboaz.github.io/boaz-aine-website/assets/images/boaz-aine-portrait.jpg">
-  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://aineboaz.github.io/boaz-aine-website/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/images/boaz-aine-cutout-optimized.png">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <title>Boaz Aine | Bioinformatics & Genomics</title>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="Boaz Aine, home">
-        <span class="brand-mark" aria-hidden="true">BA</span>
-        <span><strong data-site-name>Boaz Aine</strong><small>Bioinformatics · Research</small></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-        <span class="menu-toggle-label">Menu</span><span class="menu-icon" aria-hidden="true"></span>
-      </button>
-      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-        <a data-nav-target="home" href="#home" aria-current="location">Home</a>
-        <a data-nav-target="about" href="#about">About</a>
-        <a data-nav-target="research" href="#research" hidden>Research</a>
-        <a data-nav-target="work" href="#work" hidden>Portfolio</a>
-        <details class="nav-more" id="more-menu" hidden>
-          <summary>More</summary>
-          <div class="nav-dropdown">
-            <a data-nav-target="outputs" href="#outputs" hidden><span aria-hidden="true">▤</span> Publications & outputs</a>
-            <a data-nav-target="learning" href="#learning" hidden><span aria-hidden="true">♙</span> Learning & certifications</a>
-            <a data-nav-target="notes" href="#notes" hidden><span aria-hidden="true">▣</span> Notes & articles</a>
-            <a data-nav-target="services" href="#services" hidden><span aria-hidden="true">▱</span> Services</a>
-          </div>
-        </details>
-        <a class="nav-cta" data-nav-target="contact" href="#contact">Contact</a>
-      </nav>
-    </div>
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-name" href="#top">Boaz Aine</a>
+      <div class="nav-links">
+        <a href="#profile">Profile</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+<a href="#publications">Publications</a>        <a href="#contact">Contact</a>
+        <a class="button" href="cv.pdf" download="Boaz-Aine-CV.pdf">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download CV (PDF)
+        </a>
+      </div>
+    </nav>
   </header>
 
-  <main id="main">
-    <section id="home" class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span id="hero-kicker">BIOINFORMATICS · GENOMICS · RESEARCH DATA SCIENCE</span></p>
-          <h1 id="hero-title">Transforming Biological Data into <span>Research Insights.</span></h1>
-          <p class="hero-lead" id="hero-role">Medical Laboratory Technologist working across bioinformatics, genomics and research data.</p>
-          <p class="hero-description" id="hero-intro">I bring a medical laboratory science perspective to bioinformatics and data science, connecting biological questions with careful data analysis, genomic methods and reproducible research.</p>
-          <p class="hero-focus"><strong>Current focus</strong><span id="current-focus">Bacterial genomics · Antimicrobial resistance · Research data analysis · Reproducible workflows</span></p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#research" data-nav-target="research" hidden>Explore my research <span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="#contact"><span class="button-icon" aria-hidden="true">✉</span> Collaborate with me</a>
+  <main id="main" class="container">
+    <section id="top" class="card intro" aria-label="Introduction">
+      <img class="portrait" src="assets/images/boaz-aine-portrait.jpg" alt="Portrait of Boaz Aine" width="132" height="158">
+      <div class="intro-text">
+        <h1>Boaz Aine</h1>
+        <p class="role">Medical Laboratory Technologist · MSc Bioinformatics student</p>
+        <p class="tagline">Bacterial genomics, antimicrobial resistance and reproducible research data analysis, grounded in clinical laboratory quality practice.</p>
+        <ul class="contact-line">
+          <li>Uganda</li>
+          <li><a href="mailto:aine.datascience@gmail.com">aine.datascience@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/boaz-aine/">LinkedIn</a></li>
+          <li><a href="https://github.com/AineBoaz">GitHub</a></li>
+<li><a href="https://orcid.org/0009-0005-9374-7545">ORCID 0009-0005-9374-7545</a></li>          <li class="print-only">https://aineboaz.github.io/boaz-aine-website/</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="columns">
+      <aside class="card sidebar" aria-label="Skills and interests">
+        <section>
+          <h2>Core skills</h2>
+          <h3 class="label">Bioinformatics</h3>
+          <p class="small">Read QC and trimming (FastQC, fastp) · Genome assembly (Shovill, SPAdes, QUAST) · BLAST identification · Sequence and multiple alignment · Phylogenetics</p>
+          <h3 class="label">Data analysis</h3>
+          <p class="small">R · Python (pandas, NumPy) · Statistical analysis · Data visualisation · Machine learning basics</p>
+          <h3 class="label">Modelling</h3>
+          <p class="small">Mathematical disease modelling · Genomic epidemiology and disease modelling</p>
+          <h3 class="label">Workflow</h3>
+          <p class="small">Linux and Bash · Git and GitHub · R Markdown · LaTeX · Jupyter</p>
+          <h3 class="label">Laboratory</h3>
+          <p class="small">Molecular diagnostics · Clinical laboratory practice · Quality systems (ISO 15189:2022)</p>
+        </section>
+        <section>
+          <h2>Research interests</h2>
+          <ul class="small"><li>Antimicrobial resistance and bacterial genomics</li><li>Pathogen genomics and phylogenetic analysis</li><li>Public-health data science and disease modelling</li><li>Reproducible computational research</li></ul>
+        </section>
+        <section class="no-print">
+          <h2>Support I offer</h2>
+          <ul class="small"><li>Sequencing QC and genome analysis</li><li>Research data analysis and visualisation</li><li>R, Python and workflow training</li><li>Scientific writing and proposal support</li></ul>
+          <a class="small" href="#contact">Discuss a project</a>
+        </section>
+      </aside>
+
+      <div class="card main-col">
+        <section id="profile">
+          <h2>Profile</h2>
+          <p>I work where medical laboratory science meets bioinformatics. Years of laboratory work taught me how specimen quality, standard procedures and documentation decide whether a result can be trusted. I bring the same discipline to computational work: data are checked, analytical decisions are recorded, and findings are read in their biological and public-health context.</p>
+        </section>
+
+        <section id="experience">
+          <h2>Professional experience</h2>
+          <div class="timeline">
+            <p class="when">2025 – present</p>
+            <div>
+              <h3>Medical Laboratory Technologist</h3>
+              <p class="muted small">Rear Public Health Laboratory, Uganda</p>
+<p class="small">Molecular testing, from sample collection to results, and mentorship of staff during outbreak responses including mpox and COVID-19. Supports bioinformatics and data analysis at the facility.</p>            </div>
+            <p class="when">2020 – 2025</p>
+            <div>
+              <h3>Medical Laboratory Technologist</h3>
+              <p class="muted small">Bombo General Military Hospital, Uganda</p>
+<p class="small">Routine diagnostic testing, quality control and documentation within a laboratory quality management system aligned to ISO 15189:2022.</p>            </div>
           </div>
-          <div class="hero-meta"><span class="hero-meta-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-6 11 6-11 6L1 9Zm4 3.3v5.2c4.7 3.7 9.3 3.7 14 0v-5.2l-7 3.8-7-3.8Z"/></svg> MSc Bioinformatics student</span><span class="hero-meta-separator" aria-hidden="true"></span><span class="hero-meta-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-8.2 8-13A8 8 0 1 0 4 9c0 4.8 8 13 8 13Zm0-10a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg> Uganda</span></div>
-        </div>
-        <div class="hero-profile">
-          <img id="portrait" src="assets/images/boaz-aine-cutout-optimized.png" alt="Professional portrait of Boaz Aine" width="950" height="1140" fetchpriority="high">
-        </div>
+        </section>
+
+        <section id="education">
+          <h2>Education</h2>
+          <div class="timeline">
+            <p class="when">2025 – 2027</p>
+            <div>
+              <h3>MSc Bioinformatics</h3>
+              <p class="muted small">Makerere University, Kampala · In progress</p>
+            </div>
+            <p class="when">2024 – 2025</p>
+            <div>
+              <h3>Postgraduate Diploma in Project Planning and Management</h3>
+              <p class="muted small">Team University, Kampala</p>
+            </div>
+            <p class="when">2015 – 2019</p>
+            <div>
+              <h3>BSc Medical Laboratory Science</h3>
+              <p class="muted small">Mbarara University of Science and Technology</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="training">
+          <h2>Fellowships and professional training</h2>
+          <div class="timeline">
+            <p class="when">Nov 2026 – present</p>
+            <div>
+              <h3>Advanced Modelling for Bundibugyo Ebola Virus Disease Fellowship</h3>
+              <p class="muted small">IDEMU · CEPI · Makerere University School of Public Health</p>
+            </div>
+            <p class="when">Jul – Oct 2026</p>
+            <div>
+              <h3>Introduction to Bioinformatics (IBT 2026), 72 contact hours</h3>
+              <p class="muted small">African Bioinformatics Institute with ACE Uganda · Certificate issued 1 Nov 2026</p>
+<p class="small">Biological databases, Linux, sequence alignment, multiple sequence alignment, molecular evolution and phylogenetics, and genomics.</p><p class="small no-print"><a href="https://lnkd.in/p/d6-SywaY">Details</a></p>            </div>
+          </div>
+        </section>
+
+        <section id="projects">
+          <h2>Selected projects</h2>
+          <article class="project">
+            <div class="project-head">
+              <h3>Bacterial genome analysis workflow</h3>
+<span class="status status-completed">Completed</span>            </div>
+            <p class="small">Identifies microorganisms from raw sequencing reads: quality assessment, trimming, alignment, assembly to a consensus sequence and BLAST-based identification.</p>
+            <p class="muted tiny">FastQC · fastp · Shovill / SPAdes · QUAST · BLAST · <a href="https://github.com/AineBoaz/ECOLI_AMR_PIPELINE">Repository</a></p>
+          </article>
+          <article class="project">
+            <div class="project-head">
+              <h3>Heart disease data analysis with Python</h3>
+<span class="status status-in-progress">In progress</span>            </div>
+            <p class="small">Descriptive, comparative and predictive analysis of the UCI Heart Disease dataset in a reproducible notebook workflow.</p>
+            <p class="muted tiny">Python · pandas · NumPy · Statistics · Machine learning · <a href="https://github.com/AineBoaz/Heart_Disease_Data_Analysis_project">Repository</a></p>
+          </article>
+          <article class="project">
+            <div class="project-head">
+              <h3>R Markdown guide for scientists</h3>
+<span class="status status-published">Published</span>            </div>
+            <p class="small">A practical guide to reproducible reports, from YAML headers to parameterised reports and a full worked example.</p>
+            <p class="muted tiny">R · R Markdown · <a href="https://github.com/AineBoaz/R-MARKDOWN-GUIDE">Repository</a></p>
+          </article>
+        </section>
+
+        <section id="publications">
+          <h2>Publications</h2>
+          <p class="small citation">Okia CC, <strong>Aine B</strong>, Kiiza R, Omuba P, Wagubi R, Muwanguzi E, Apecu RO, Okongo B, Oyet C. Prevalence, morphological classification, and factors associated with anemia among pregnant women accessing antenatal clinic at Itojo Hospital, south western Uganda. <em>Journal of Blood Medicine</em>. 2019;10:351–357.
+<a href="https://doi.org/10.2147/JBM.S216613">doi:10.2147/JBM.S216613</a>          </p>
+        </section>
+
+        <section id="contact" class="contact no-print">
+          <h2>Contact</h2>
+          <p class="small">Open to research collaboration, bioinformatics and data analysis projects, and training. Email is the fastest way to reach me.</p>
+          <div class="actions">
+            <a class="button" href="mailto:aine.datascience@gmail.com">Email me</a>
+            <a class="button button-outline" href="https://www.linkedin.com/in/boaz-aine/">Connect on LinkedIn</a>
+          </div>
+        </section>
       </div>
-      <div id="portfolio-stats" class="portfolio-stats" hidden><div class="container"><h2 class="sr-only">Portfolio at a glance</h2><div id="stats-grid" class="stats-grid"></div></div></div>
-    </section>
-
-    <section id="work" class="section section-soft" aria-labelledby="work-title" hidden>
-      <div class="container">
-        <div class="section-heading"><div><p class="section-kicker">Portfolio</p><h2 id="work-title">My Work</h2></div><p class="section-summary">Project status, methods and public links are shown where available.</p></div>
-        <div id="project-grid" class="project-grid"></div>
-        <div class="section-endline"><span>Code and project history</span><a class="text-link" id="portfolio-github" href="https://github.com/AineBoaz" target="_blank" rel="noopener noreferrer">Visit my GitHub <span aria-hidden="true">↗</span></a></div>
-        <div class="github-supplement" aria-labelledby="github-title">
-          <div class="section-heading"><div><p class="section-kicker">Open work</p><h2 id="github-title">Recent GitHub <span>activity.</span></h2></div><p class="section-summary">Public activity offers a supplementary view of how technical work evolves.</p></div>
-        <div class="github-panel">
-          <div class="github-panel-head"><div><span class="github-mark" aria-hidden="true">⌘</span><span><strong>github.com/AineBoaz</strong><small>Recent public pushes</small></span></div><a class="text-link" id="github-profile" href="https://github.com/AineBoaz" target="_blank" rel="noopener noreferrer">View profile <span aria-hidden="true">↗</span></a></div>
-          <div id="github-activity" class="activity-list" aria-live="polite"><p class="loading-note">Loading recent public activity…</p></div>
-          <p class="api-note">GitHub activity may be unavailable when the service is offline or rate-limited.</p>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="section" aria-labelledby="about-title">
-      <div class="container about-grid">
-        <div><p class="section-kicker">About</p><h2 id="about-title">From laboratory science to <span>computational discovery.</span></h2></div>
-        <div class="about-copy">
-          <p class="lead" id="about-lead">My laboratory background has shaped a practical, quality-conscious approach to scientific evidence.</p>
-          <p id="about-text">Working with laboratory processes has shown me how specimen quality, standard procedures, documentation and quality assurance affect the reliability of results. Those principles remain important as I work with computational methods.</p>
-          <p id="about-ambition">My current focus is developing skills in genomic analysis, statistical methods, R and Python, and reproducible computational workflows. My research interests include bacterial genomics, antimicrobial resistance and public-health data science.</p>
-          <div class="tag-row" id="expertise-tags" aria-label="Areas of expertise"></div>
-          <a class="text-link" id="about-linkedin" href="https://www.linkedin.com/in/boaz-aine/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section id="research" class="section section-dark" aria-labelledby="research-title" hidden>
-      <div class="container research-grid"><div><p class="section-kicker">Research</p><h2 id="research-title">Questions worth <span>investigating.</span></h2><p class="dark-intro">Computational approaches to biological and public-health questions, with an interest in African research settings.</p><a class="button button-light" id="research-contact" href="#contact">Discuss a collaboration <span aria-hidden="true">↗</span></a></div><div id="research-list" class="interest-list"></div></div>
-    </section>
-
-    <section id="outputs" class="section" aria-labelledby="outputs-title" hidden>
-      <div class="container"><div class="section-heading"><div><p class="section-kicker">Publications & outputs</p><h2 id="outputs-title">Research <span>record.</span></h2></div><p class="section-summary">Published work and other outputs, with their status and source links.</p></div><div id="publication-list" class="record-list"></div></div>
-    </section>
-
-    <section id="learning" class="section section-soft" aria-labelledby="learning-title" hidden>
-      <div class="container"><div class="section-heading"><div><p class="section-kicker">Professional development</p><h2 id="learning-title">Training & <span>credentials.</span></h2></div><p class="section-summary">Training and certifications are listed separately.</p></div>
-        <div class="learning-columns"><div id="training-column" hidden><h3 class="subheading">Training & workshops</h3><div id="training-list" class="record-list"></div></div><div id="certification-column" hidden><h3 class="subheading">Certifications</h3><div id="certification-list" class="record-list"></div></div></div>
-      </div>
-    </section>
-
-    <section id="notes" class="section" aria-labelledby="notes-title" hidden>
-      <div class="container"><div class="section-heading"><div><p class="section-kicker">Notes & articles</p><h2 id="notes-title">Learning in <span>public.</span></h2></div><p class="section-summary">Published notes on tools, methods and lessons from bioinformatics and data analysis.</p></div><div id="article-list" class="article-list"></div></div>
-    </section>
-
-    <section id="services" class="section section-soft" aria-labelledby="services-title" hidden>
-      <div class="container"><div class="section-heading"><div><p class="section-kicker">Consultancy</p><h2 id="services-title">Research, data & bioinformatics <span>support.</span></h2></div><p class="section-summary">Project-scoped support based on the question, dataset, agreed deliverables and timeline.</p></div><div id="service-grid" class="service-grid"></div><p class="service-disclaimer">Scope and pricing are agreed for each project. <strong>Contact me to discuss your needs.</strong></p></div>
-    </section>
-
-    <section id="contact" class="section contact-section" aria-labelledby="contact-title">
-      <div class="container contact-grid">
-        <div><p class="section-kicker">Contact</p><h2 id="contact-title">Let’s talk about your <span>research or project.</span></h2><p class="contact-intro">For research collaboration, bioinformatics, data analysis, training or professional enquiries, send a brief message with the context and what you need.</p><div class="contact-links">
-          <a id="email-link" href="mailto:aine.datascience@gmail.com"><span class="contact-symbol" aria-hidden="true">@</span><span><small>Email</small><strong id="email-label">aine.datascience@gmail.com</strong></span><b aria-hidden="true">↗</b></a>
-          <a id="contact-linkedin" href="https://www.linkedin.com/in/boaz-aine/" target="_blank" rel="noopener noreferrer"><span class="contact-symbol" aria-hidden="true">in</span><span><small>LinkedIn</small><strong>Connect professionally</strong></span><b aria-hidden="true">↗</b></a>
-          <a id="contact-github" href="https://github.com/AineBoaz" target="_blank" rel="noopener noreferrer"><span class="contact-symbol" aria-hidden="true">⌘</span><span><small>GitHub</small><strong>Code and project history</strong></span><b aria-hidden="true">↗</b></a>
-        </div></div>
-        <form id="enquiry-form" class="contact-form"><div class="form-heading"><span>PROJECT ENQUIRY</span><p>Prepare an email enquiry</p></div>
-          <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
-          <label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required>
-          <label for="topic">Enquiry type</label><select id="topic" name="topic"><option>Research collaboration</option><option>Bioinformatics or genomics</option><option>Research data analysis</option><option>Training or workshop</option><option>Service pricing</option><option>Other</option></select>
-          <label for="message">Message</label><textarea id="message" name="message" rows="4" required></textarea>
-          <button class="button button-primary button-full" type="submit">Prepare email enquiry <span aria-hidden="true">↗</span></button>
-          <p class="form-note">Your email application will open with the message prepared. Review it and press Send; this website does not store or send submissions.</p><p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
+    </div>
   </main>
 
-  <footer class="site-footer"><div class="container footer-top"><a class="brand brand-footer" href="#home"><span class="brand-mark" aria-hidden="true">BA</span><span><strong data-site-name>Boaz Aine</strong><small>Bioinformatics · Research</small></span></a><p>Sharing the work, the process and what I learn along the way.</p><a href="#home" class="back-top">Back to top <span aria-hidden="true">↑</span></a></div><div class="container footer-bottom"><span>© <span id="year"></span> <span data-site-name>Boaz Aine</span></span><span>Personal portfolio · Built for research and collaboration.</span></div></footer>
-  <script src="assets/js/main.js" defer></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Boaz Aine</span>
+      <span>Last updated December 2026</span>
+    </div>
+  </footer>
 </body>
 </html>

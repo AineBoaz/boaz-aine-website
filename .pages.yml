@@ -1,181 +1,82 @@
-# Pages CMS starter configuration.
-# Site content is stored in content/site.json and read by assets/js/main.js.
-# Validate this schema in Pages CMS when connecting the repository; its schema may evolve.
+# Pages CMS configuration: edit content/site.json through a form at https://app.pagescms.org
+# Each save is a commit to main, which triggers the GitHub Action that rebuilds
+# the page and cv.pdf. Required fields are marked; leave optional ones empty to hide them.
 media:
   input: assets/images
   output: assets/images
 content:
   - name: site_content
-    label: Website content
+    label: CV content
     type: file
     path: content/site.json
     format: json
     fields:
-      - name: name
-        label: Name
-        type: string
-      - name: headline
-        label: Professional headline
-        type: string
-      - name: hero_role
-        label: Homepage professional descriptor
-        type: text
-      - name: intro
-        label: Homepage introduction
-        type: text
-      - name: current_focus
-        label: Current focus
-        type: text
-      - name: expertise
-        label: Expertise overview tags
-        type: string
-        list: true
-      - name: about
-        label: About biography
-        type: text
-      - name: about_lead
-        label: About — opening paragraph
-        type: text
-      - name: about_text
-        label: About — laboratory background
-        type: text
-      - name: about_ambition
-        label: About — bioinformatics direction and ambitions
-        type: text
-      - name: research_interests
-        label: Research interests
-        type: string
-        list: true
-      - name: email
-        label: Contact email
-        type: string
-      - name: linkedin
-        label: LinkedIn URL
-        type: string
-      - name: github_username
-        label: GitHub username
-        type: string
-      - name: github_url
-        label: GitHub profile URL
-        type: string
-      - name: portrait
-        label: Portrait path
-        type: string
-      - name: services
-        label: Services
+      - { name: name, label: Name (required), type: string }
+      - { name: title, label: Professional title (required), type: string }
+      - { name: tagline, label: One-line research focus (required), type: text }
+      - { name: location, label: Location, type: string }
+      - { name: email, label: Contact email (required), type: string }
+      - { name: linkedin, label: LinkedIn URL, type: string }
+      - { name: github, label: GitHub profile URL, type: string }
+      - { name: orcid, label: ORCID iD (digits only), type: string }
+      - { name: site_url, label: Website address, type: string }
+      - { name: portrait, label: Portrait, type: image }
+      - { name: profile, label: Profile paragraph (required), type: text }
+      - name: skills
+        label: Core skills (required)
         type: object
         list: true
         fields:
-          - name: title
-            label: Service title
-            type: string
-          - name: description
-            label: Description
-            type: text
-          - name: scope
-            label: Scope note
-            type: text
+          - { name: group, label: Group name, type: string }
+          - { name: items, label: Skills, type: string, list: true }
+      - { name: research_interests, label: Research interests, type: string, list: true }
+      - { name: services, label: Support I offer, type: string, list: true }
+      - name: experience
+        label: Professional experience (required, newest first)
+        type: object
+        list: true
+        fields:
+          - { name: role, label: Role, type: string }
+          - { name: organisation, label: Organisation and location, type: string }
+          - { name: dates, label: Dates, type: string }
+          - { name: description, label: Description, type: text }
+      - name: education
+        label: Education (required, newest first)
+        type: object
+        list: true
+        fields:
+          - { name: qualification, label: Qualification, type: string }
+          - { name: institution, label: Institution, type: string }
+          - { name: dates, label: Dates, type: string }
+          - { name: note, label: Note (e.g. In progress), type: string }
+      - name: training
+        label: Fellowships and professional training (newest first)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: organisation, label: Organisation, type: string }
+          - { name: dates, label: Dates, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: url, label: Link, type: string }
       - name: projects
-        label: Projects
+        label: Selected projects (required)
         type: object
         list: true
         fields:
-          - name: title
-            label: Project title
-            type: string
-          - name: category
-            label: Category
-            type: string
-          - name: status
-            label: Status
-            type: string
-          - name: summary
-            label: Summary
-            type: text
-          - name: methods
-            label: Methods and tools
-            type: string
-            list: true
-          - name: github
-            label: Project link (repository or public project page)
-            type: string
-          - name: note
-            label: Public project context / limitations
-            type: text
+          - { name: title, label: Title, type: string }
+          - { name: status, label: Status (Completed, In progress or Published), type: string }
+          - { name: summary, label: Summary, type: text }
+          - { name: tools, label: Tools and methods, type: string, list: true }
+          - { name: url, label: Repository or project link, type: string }
       - name: publications
-        label: Publications and outputs
+        label: Publications
         type: object
         list: true
         fields:
-          - name: title
-            label: Title
-            type: string
-          - name: date
-            label: Date or year
-            type: string
-          - name: description
-            label: Citation or description
-            type: text
-          - name: status
-            label: Status
-            type: string
-          - name: url
-            label: DOI or record URL
-            type: string
-      - name: trainings
-        label: Training and workshops
-        type: object
-        list: true
-        fields:
-          - name: title
-            label: Training title
-            type: string
-          - name: date
-            label: Date
-            type: string
-          - name: organisation
-            label: Organiser
-            type: string
-          - name: description
-            label: What was covered
-            type: text
-          - name: url
-            label: Event or evidence URL
-            type: string
-      - name: certifications
-        label: Certifications
-        type: object
-        list: true
-        fields:
-          - name: title
-            label: Certification title
-            type: string
-          - name: date
-            label: Award date
-            type: string
-          - name: issuer
-            label: Issuing organisation
-            type: string
-          - name: credential
-            label: Credential ID or note
-            type: string
-          - name: verification_url
-            label: Verification URL
-            type: string
-      - name: articles
-        label: Technical notes and articles
-        type: object
-        list: true
-        fields:
-          - name: title
-            label: Article title
-            type: string
-          - name: summary
-            label: Summary
-            type: text
-          - name: status
-            label: Status
-            type: string
-          - name: url
-            label: Published article URL
-            type: string
+          - { name: authors, label: "Authors (comma separated, e.g. Okia CC, Aine B)", type: string }
+          - { name: title, label: Title, type: text }
+          - { name: journal, label: Journal, type: string }
+          - { name: details, label: "Year;volume:pages", type: string }
+          - { name: doi, label: DOI (without https://doi.org/), type: string }
+      - { name: highlight_author, label: Your name as it appears in author lists, type: string }

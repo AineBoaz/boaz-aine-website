@@ -1,0 +1,185 @@
+{#-
+  Page template for the CV website.
+  Do not edit index.html directly: change content/site.json (or this template)
+  and run `python scripts/build_site.py`. Every {{ value }} is HTML-escaped
+  automatically; links go through the `url` filter, which only allows
+  http, https and mailto links.
+-#}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>{{ name }} | CV</title>
+  <meta name="description" content="{{ name }}: {{ title }}. {{ tagline }}">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ name }} | CV">
+  <meta property="og:description" content="{{ tagline }}">
+  <meta property="og:url" content="{{ site_url | url }}">
+  <meta property="og:image" content="{{ site_url | url }}{{ portrait }}">
+  <link rel="canonical" href="{{ site_url | url }}">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-name" href="#top">{{ name }}</a>
+      <div class="nav-links">
+        <a href="#profile">Profile</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        {% if publications %}<a href="#publications">Publications</a>{% endif %}
+        <a href="#contact">Contact</a>
+        <a class="button" href="cv.pdf" download="{{ name | replace(' ', '-') }}-CV.pdf">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download CV (PDF)
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <section id="top" class="card intro" aria-label="Introduction">
+      <img class="portrait" src="{{ portrait }}" alt="Portrait of {{ name }}" width="132" height="158">
+      <div class="intro-text">
+        <h1>{{ name }}</h1>
+        <p class="role">{{ title }}</p>
+        <p class="tagline">{{ tagline }}</p>
+        <ul class="contact-line">
+          <li>{{ location }}</li>
+          <li><a href="mailto:{{ email }}">{{ email }}</a></li>
+          <li><a href="{{ linkedin | url }}">LinkedIn</a></li>
+          <li><a href="{{ github | url }}">GitHub</a></li>
+          {% if orcid %}<li><a href="https://orcid.org/{{ orcid }}">ORCID {{ orcid }}</a></li>{% endif %}
+          <li class="print-only">{{ site_url }}</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="columns">
+      <aside class="card sidebar" aria-label="Skills and interests">
+        <section>
+          <h2>Core skills</h2>
+          {% for group in skills %}
+          <h3 class="label">{{ group.group }}</h3>
+          <p class="small">{{ group["items"] | join(" · ") }}</p>
+          {% endfor %}
+        </section>
+        {% if research_interests %}
+        <section>
+          <h2>Research interests</h2>
+          <ul class="small">{% for item in research_interests %}<li>{{ item }}</li>{% endfor %}</ul>
+        </section>
+        {% endif %}
+        {% if services %}
+        <section class="no-print">
+          <h2>Support I offer</h2>
+          <ul class="small">{% for item in services %}<li>{{ item }}</li>{% endfor %}</ul>
+          <a class="small" href="#contact">Discuss a project</a>
+        </section>
+        {% endif %}
+      </aside>
+
+      <div class="card main-col">
+        <section id="profile">
+          <h2>Profile</h2>
+          <p>{{ profile }}</p>
+        </section>
+
+        <section id="experience">
+          <h2>Professional experience</h2>
+          <div class="timeline">
+            {% for job in experience %}
+            <p class="when">{{ job.dates }}</p>
+            <div>
+              <h3>{{ job.role }}</h3>
+              <p class="muted small">{{ job.organisation }}</p>
+              {% if job.description %}<p class="small">{{ job.description }}</p>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </section>
+
+        <section id="education">
+          <h2>Education</h2>
+          <div class="timeline">
+            {% for item in education %}
+            <p class="when">{{ item.dates }}</p>
+            <div>
+              <h3>{{ item.qualification }}</h3>
+              <p class="muted small">{{ item.institution }}{% if item.note %} · {{ item.note }}{% endif %}</p>
+            </div>
+            {% endfor %}
+          </div>
+        </section>
+
+        {% if training %}
+        <section id="training">
+          <h2>Fellowships and professional training</h2>
+          <div class="timeline">
+            {% for item in training %}
+            <p class="when">{{ item.dates }}</p>
+            <div>
+              <h3>{{ item.title }}</h3>
+              <p class="muted small">{{ item.organisation }}</p>
+              {% if item.description %}<p class="small">{{ item.description }}</p>{% endif %}
+              {% if item.url | url %}<p class="small no-print"><a href="{{ item.url | url }}">Details</a></p>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </section>
+        {% endif %}
+
+        <section id="projects">
+          <h2>Selected projects</h2>
+          {% for p in projects %}
+          <article class="project">
+            <div class="project-head">
+              <h3>{{ p.title }}</h3>
+              {% if p.status %}<span class="status status-{{ p.status | lower | replace(' ', '-') }}">{{ p.status }}</span>{% endif %}
+            </div>
+            <p class="small">{{ p.summary }}</p>
+            <p class="muted tiny">{{ p.tools | join(" · ") }}{% if p.url | url %} · <a href="{{ p.url | url }}">Repository</a>{% endif %}</p>
+          </article>
+          {% endfor %}
+        </section>
+
+        {% if publications %}
+        <section id="publications">
+          <h2>Publications</h2>
+          {% for pub in publications %}
+          <p class="small citation">
+            {%- for author in pub.authors.split(", ") -%}
+              {%- if author == highlight_author %}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif %}{% if not loop.last %}, {% endif -%}
+            {%- endfor %}. {{ pub.title }}. <em>{{ pub.journal }}</em>. {{ pub.details }}.
+            {% if pub.doi %}<a href="https://doi.org/{{ pub.doi }}">doi:{{ pub.doi }}</a>{% endif %}
+          </p>
+          {% endfor %}
+        </section>
+        {% endif %}
+
+        <section id="contact" class="contact no-print">
+          <h2>Contact</h2>
+          <p class="small">Open to research collaboration, bioinformatics and data analysis projects, and training. Email is the fastest way to reach me.</p>
+          <div class="actions">
+            <a class="button" href="mailto:{{ email }}">Email me</a>
+            <a class="button button-outline" href="{{ linkedin | url }}">Connect on LinkedIn</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© {{ year }} {{ name }}</span>
+      <span>Last updated {{ updated }}</span>
+    </div>
+  </footer>
+</body>
+</html>

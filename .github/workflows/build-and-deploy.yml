@@ -1,0 +1,60 @@
+# Rebuilds the CV page and cv.pdf from content/site.json, then publishes them
+# to GitHub Pages. Runs on every push to main (including Pages CMS edits).
+# One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+name: Build CV site and PDF
+
+on:
+  push:
+    branches: [main]
+  pull_request:          # build (but do not publish) on pull requests, to catch mistakes
+  workflow_dispatch:     # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install Jinja2 (the templating library)
+        run: pip install "jinja2>=3.1,<4"
+
+      # Fails, and stops the deploy, if site.json is invalid or missing a required field.
+      - name: Build the page from content/site.json
+        run: python scripts/build_site.py --out _site
+
+      # Chrome is preinstalled on GitHub's Ubuntu runners. It prints the page
+      # with the print styles in assets/css/styles.css, giving an A4 PDF.
+      - name: Print the page to cv.pdf
+        run: |
+          google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+            --print-to-pdf="$PWD/_site/cv.pdf" "file://$PWD/_site/index.html"
+          test -s _site/cv.pdf
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

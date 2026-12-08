@@ -62,12 +62,12 @@ Project, publication and training names are generated from `content/site.json`, 
 
 | Section | Source (GoatCounter API) | Notes and limits |
 |---|---|---|
-| Page visits | `/stats/total`: `total − total_events` | **Visits, not raw page loads.** GoatCounter counts one visit per person per page within 8 hours (its "sessions" setting). |
-| Tracked clicks | `/stats/total`: `total_events` | Visitors who triggered an event. |
-| Comparison | `/stats/total` for the previous equal period | Shown for 7/30/90 days only, and only when the previous period has data. Not shown for *Today* (a partial day). |
+| Page visits | `/stats/hits`, summed over pages | **Visits, not raw page loads.** GoatCounter counts one visit per person per page within 8 hours. Someone who opens two pages counts once on each. (`/stats/total` returns 404 on goatcounter.com, so totals are added up from per-page data.) |
+| Tracked clicks | `/stats/hits`, events summed | Visitors who triggered an event. |
+| Comparison | `/stats/hits` for the previous equal period | Shown for 7/30/90 days only, and only when the previous period has data. Not shown for *Today* (a partial day). |
 | Countries | `/stats/locations` | Estimated by GoatCounter from the IP address, which it does not store. Country level, not a precise location. |
-| Visits over time | `/stats/total` daily values | Includes tracked clicks. *Today* shows hours instead. |
-| Recent activity | `/stats/total` hourly values for the latest day | Aggregated per hour. GoatCounter keeps no per-visitor history by default, so none is shown. |
+| Visits over time | `/stats/hits` daily values, summed over pages | Page visits only. *Today* shows hours instead. |
+| Recent activity | `/stats/hits` hourly values for the latest day, summed over pages | Aggregated per hour. GoatCounter keeps no per-visitor history by default, so none is shown. |
 | Popular pages | `/stats/hits` (non-events) | Uses the page title GoatCounter recorded, with the path underneath. |
 | Portfolio interactions | `/stats/hits` (events) | See table above. |
 | Traffic sources | `/stats/toprefs` | *Search*: GoatCounter grouped it as a known search engine. *Known site*: other grouped sources (e.g. LinkedIn). *Website*: a plain referring URL. *Campaign*: `?utm_…`/`?ref=` links. *Direct / not sent*: no referrer, which includes typed URLs, bookmarks, many apps (WhatsApp, email) and privacy settings, so it is not purely "direct". |

@@ -131,7 +131,6 @@
     var d = rangeDates(range);
     var cur = { start: hourISO(d.start), end: hourISO(d.end) };
     var jobs = [
-      ["total", "/stats/total", cur],
       ["hits", "/stats/hits", Object.assign({ limit: 100 }, cur)],
       ["locations", "/stats/locations", Object.assign({ limit: 100 }, cur)],
       ["toprefs", "/stats/toprefs", Object.assign({ limit: 30 }, cur)],
@@ -140,7 +139,9 @@
       ["sizes", "/stats/sizes", Object.assign({ limit: 10 }, cur)]
     ];
     // The previous equal period is only needed for the 7/30/90-day comparison.
-    if (range !== "today") jobs.splice(1, 0, ["prev", "/stats/total", { start: hourISO(d.prevStart), end: hourISO(d.prevEnd) }]);
+    // /stats/total returns 404 on goatcounter.com, so totals, trends and hourly activity
+    // are added up from the per-page /stats/hits data instead (see totalsFromHits).
+    if (range !== "today") jobs.splice(1, 0, ["prevHits", "/stats/hits", { limit: 100, start: hourISO(d.prevStart), end: hourISO(d.prevEnd) }]);
     var out = { range: range, fetchedAt: Date.now(), data: {}, errors: {} };
     for (var i = 0; i < jobs.length; i++) {
       try {
@@ -151,7 +152,29 @@
       }
       if (i < jobs.length - 1) await sleep(GAP_MS);
     }
+    if (out.data.hits) out.data.total = totalsFromHits(out.data.hits);
+    else out.errors.total = out.errors.hits;
+    if (out.data.prevHits) out.data.prev = totalsFromHits(out.data.prevHits);
+    delete out.data.prevHits;
     return out;
+  }
+
+  // Build {total, total_events, stats:[{day, daily, hourly}]} from per-page hits.
+  // Page visits are summed over pages (someone who opens two pages counts on each);
+  // tracked clicks are kept apart so the trend shows page visits only.
+  function totalsFromHits(resp) {
+    var byDay = {}, total = 0, events = 0;
+    (resp.hits || []).forEach(function (h) {
+      if (h.event) { events += h.count || 0; return; }
+      total += h.count || 0;
+      (h.stats || []).forEach(function (s) {
+        var d = byDay[s.day] || (byDay[s.day] = { day: s.day, daily: 0, hourly: new Array(24).fill(0) });
+        d.daily += s.daily || 0;
+        (s.hourly || []).forEach(function (v, i) { if (i < 24) d.hourly[i] += v || 0; });
+      });
+    });
+    var stats = Object.keys(byDay).sort().map(function (k) { return byDay[k]; });
+    return { total: total + events, total_events: events, stats: stats, partial: !!resp.more };
   }
 
   // Cache: last good result per range, on this device only, so the page still shows something offline.
@@ -317,7 +340,7 @@
       };
     });
     columnChart(node, pts, "Visits per day");
-    node.appendChild(el("p", "note", "Daily totals as reported by GoatCounter; they include tracked clicks as well as page visits."));
+    node.appendChild(el("p", "note", "Page visits per day, added up across all pages. Tracked clicks are not included."));
   }
 
   function hourly(dayStat) {

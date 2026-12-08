@@ -1,0 +1,13 @@
+{
+  "name": "BOAZ | WEBSITE INSIGHTS",
+  "short_name": "Insights",
+  "description": "Private traffic dashboard for the Boaz Aine portfolio, using GoatCounter data.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f6",
+  "theme_color": "#0b5d5a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

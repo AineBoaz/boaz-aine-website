@@ -11,6 +11,7 @@ required field is missing, so a bad edit never reaches the live site.
 
 import argparse
 import json
+import re
 import shutil
 import sys
 from datetime import date
@@ -37,6 +38,16 @@ def safe_url(value):
     value = value.strip()
     scheme = urlparse(value).scheme.lower()
     return value if scheme in ("http", "https", "mailto") else ""
+
+
+def slug(value, max_len=60):
+    """Turn a title into a short, stable event name: lowercase letters, digits and dashes.
+
+    Used for GoatCounter click-event names, so they stay the same when the
+    order of projects or publications in site.json changes.
+    """
+    text = re.sub(r"[^a-z0-9]+", "-", str(value).lower()).strip("-")
+    return text[:max_len].rstrip("-") or "item"
 
 
 def load_content():
@@ -67,6 +78,7 @@ def main():
         lstrip_blocks=True,
     )
     env.filters["url"] = safe_url
+    env.filters["slug"] = slug
     html = env.get_template("index.html.j2").render(**data)
 
     out = (ROOT / args.out).resolve()
@@ -76,6 +88,8 @@ def main():
     # A separate output folder needs its own copy of the static files.
     if out != ROOT:
         shutil.copytree(ROOT / "assets", out / "assets", dirs_exist_ok=True)
+        # The analytics dashboard is plain static files; publish it at /insights/.
+        shutil.copytree(ROOT / "insights", out / "insights", dirs_exist_ok=True)
         (out / ".nojekyll").touch()
 
     print(f"Built {out / 'index.html'}")

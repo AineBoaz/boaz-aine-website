@@ -88,8 +88,9 @@
           cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer"
         });
       } catch (e) {
-        // fetch only throws for network-level failures (offline, DNS, or a blocked cross-origin request).
-        throw new ApiError("network", "Could not reach GoatCounter. Check your connection and try again.");
+        // fetch only throws for network-level failures: offline, a blocker extension,
+        // or the browser refusing the cross-site (CORS) response. Work out which.
+        throw new ApiError("network", await diagnose(e));
       }
       if (res.status === 429) { // rate limited: wait the number of seconds GoatCounter tells us
         var wait = Number(res.headers.get("X-Rate-Limit-Reset")) || 1;
@@ -106,6 +107,22 @@
       return res.json();
     }
     throw new ApiError("rate", "GoatCounter is rate limiting requests. Wait a minute and refresh.");
+  }
+
+  // Explain a failed request in plain words. A "no-cors" request needs no permission from
+  // GoatCounter, so if even that fails, something on this device blocked the address.
+  async function diagnose(err) {
+    var raw = " (Browser said: " + (err && err.message ? err.message : String(err)) + ")";
+    if (navigator.onLine === false) return "This device is offline. Connect to the internet and tap Refresh." + raw;
+    try {
+      await fetch(API + "/me", { mode: "no-cors", credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" });
+    } catch (e2) {
+      return "Your browser could not contact aineboaz.goatcounter.com at all. This is usually an ad or tracker blocker " +
+        "(uBlock Origin, AdGuard, Privacy Badger, Brave Shields, or Edge 'Strict' tracking prevention). " +
+        "Allow aineboaz.goatcounter.com on this page, or open the dashboard in Chrome on your phone, then tap Refresh." + raw;
+    }
+    return "GoatCounter is reachable, but the browser refused its answer (a cross-site security check). " +
+      "Press F12, open the Console tab, tap Refresh, and send a screenshot of the red lines." + raw;
   }
 
   // Fetch every dataset one after another (gentle on the rate limit). A failure in one
@@ -415,7 +432,7 @@
       else {
         banner(e.message);
         ["tiles", "trend", "recent", "pages", "events", "sources", "locations", "browsers", "systems", "sizes"].forEach(function (id) {
-          unavailable($(id), "Not loaded: " + e.message);
+          unavailable($(id), "Not loaded. See the message at the top.");
         });
         $("updated").textContent = "Not loaded";
       }

@@ -10,7 +10,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://aineboaz.goatcounter.com; style-src 'self'; script-src https://gc.zgo.at; connect-src https://aineboaz.goatcounter.com/count; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{{ name }} | CV</title>
   <meta name="description" content="{{ name }}: {{ title }}. {{ tagline }}">
@@ -22,6 +22,9 @@
   <link rel="canonical" href="{{ site_url | url }}">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
+  {# GoatCounter visitor counting (cookie-free). Loaded once per page, async, so it never blocks the page. #}
+  <script data-goatcounter="https://aineboaz.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +38,7 @@
         <a href="#projects">Projects</a>
         {% if publications %}<a href="#publications">Publications</a>{% endif %}
         <a href="#contact">Contact</a>
-        <a class="button" href="cv.pdf" download="{{ name | replace(' ', '-') }}-CV.pdf">
+        <a class="button" href="cv.pdf" data-goatcounter-click="cv-download" data-goatcounter-title="CV download (header)" download="{{ name | replace(' ', '-') }}-CV.pdf">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           Download CV (PDF)
         </a>
@@ -52,10 +55,10 @@
         <p class="tagline">{{ tagline }}</p>
         <ul class="contact-line">
           <li>{{ location }}</li>
-          <li><a href="mailto:{{ email }}">{{ email }}</a></li>
-          <li><a href="{{ linkedin | url }}">LinkedIn</a></li>
-          <li><a href="{{ github | url }}">GitHub</a></li>
-          {% if orcid %}<li><a href="https://orcid.org/{{ orcid }}">ORCID {{ orcid }}</a></li>{% endif %}
+          <li><a href="mailto:{{ email }}" data-goatcounter-click="email-click" data-goatcounter-title="Email link (intro)">{{ email }}</a></li>
+          <li><a href="{{ linkedin | url }}" data-goatcounter-click="linkedin-click" data-goatcounter-title="LinkedIn (intro)">LinkedIn</a></li>
+          <li><a href="{{ github | url }}" data-goatcounter-click="github-click" data-goatcounter-title="GitHub profile (intro)">GitHub</a></li>
+          {% if orcid %}<li><a href="https://orcid.org/{{ orcid }}" data-goatcounter-click="orcid-click" data-goatcounter-title="ORCID (intro)">ORCID {{ orcid }}</a></li>{% endif %}
           <li class="print-only">{{ site_url }}</li>
         </ul>
       </div>
@@ -128,7 +131,7 @@
               <h3>{{ item.title }}</h3>
               <p class="muted small">{{ item.organisation }}</p>
               {% if item.description %}<p class="small">{{ item.description }}</p>{% endif %}
-              {% if item.url | url %}<p class="small no-print"><a href="{{ item.url | url }}">Details</a></p>{% endif %}
+              {% if item.url | url %}<p class="small no-print"><a href="{{ item.url | url }}" data-goatcounter-click="training-{{ item.title | slug }}" data-goatcounter-title="Training: {{ item.title }}">Details</a></p>{% endif %}
             </div>
             {% endfor %}
           </div>
@@ -144,7 +147,7 @@
               {% if p.status %}<span class="status status-{{ p.status | lower | replace(' ', '-') }}">{{ p.status }}</span>{% endif %}
             </div>
             <p class="small">{{ p.summary }}</p>
-            <p class="muted tiny">{{ p.tools | join(" · ") }}{% if p.url | url %} · <a href="{{ p.url | url }}">Repository</a>{% endif %}</p>
+            <p class="muted tiny">{{ p.tools | join(" · ") }}{% if p.url | url %} · <a href="{{ p.url | url }}" data-goatcounter-click="project-{{ p.title | slug }}" data-goatcounter-title="Project: {{ p.title }}">Repository</a>{% endif %}</p>
           </article>
           {% endfor %}
         </section>
@@ -157,7 +160,7 @@
             {%- for author in pub.authors.split(", ") -%}
               {%- if author == highlight_author %}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif %}{% if not loop.last %}, {% endif -%}
             {%- endfor %}. {{ pub.title }}. <em>{{ pub.journal }}</em>. {{ pub.details }}.
-            {% if pub.doi %}<a href="https://doi.org/{{ pub.doi }}">doi:{{ pub.doi }}</a>{% endif %}
+            {% if pub.doi %}<a href="https://doi.org/{{ pub.doi }}" data-goatcounter-click="publication-{{ pub.doi | slug }}" data-goatcounter-title="Publication: {{ pub.title | truncate(150) }}">doi:{{ pub.doi }}</a>{% endif %}
           </p>
           {% endfor %}
         </section>
@@ -167,8 +170,8 @@
           <h2>Contact</h2>
           <p class="small">Open to research collaboration, bioinformatics and data analysis projects, and training. Email is the fastest way to reach me.</p>
           <div class="actions">
-            <a class="button" href="mailto:{{ email }}">Email me</a>
-            <a class="button button-outline" href="{{ linkedin | url }}">Connect on LinkedIn</a>
+            <a class="button" href="mailto:{{ email }}" data-goatcounter-click="email-click" data-goatcounter-title="Email button (contact)">Email me</a>
+            <a class="button button-outline" href="{{ linkedin | url }}" data-goatcounter-click="linkedin-click" data-goatcounter-title="LinkedIn button (contact)">Connect on LinkedIn</a>
           </div>
         </section>
       </div>
@@ -179,6 +182,7 @@
     <div class="container footer-inner">
       <span>© {{ year }} {{ name }}</span>
       <span>Last updated {{ updated }}</span>
+      <span class="no-print">Visits are counted with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>: no cookies, no IP addresses stored, aggregate counts only.</span>
     </div>
   </footer>
 </body>

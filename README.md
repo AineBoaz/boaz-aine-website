@@ -16,7 +16,9 @@ content/site.json  ──►  scripts/build_site.py  ──►  index.html  ─�
 - `.github/workflows/build-and-deploy.yml`: on every push to `main` it builds the page, prints `cv.pdf` and publishes both. If the build fails, the live site stays as it was.
 - `.pages.yml`: optional [Pages CMS](https://pagescms.org) form for editing `site.json` in the browser.
 
-The page has no JavaScript and loads nothing from other sites. A Content-Security-Policy tag in the page enforces that.
+The page's only JavaScript is GoatCounter's cookie-free visit counter, and a Content-Security-Policy tag allows only GoatCounter's script and count endpoint.
+
+- `insights/`: the private **BOAZ | WEBSITE INSIGHTS** traffic dashboard, published at `/insights/`. See [docs/ANALYTICS.md](docs/ANALYTICS.md) for setup, tracked events and what each number means.
 
 ## One-time setup
 

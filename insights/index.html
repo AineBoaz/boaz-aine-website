@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Scripts and styles only from this site; network requests only to the GoatCounter API. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://aineboaz.goatcounter.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BOAZ | WEBSITE INSIGHTS</title>
+  <meta name="theme-color" content="#0b5d5a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="insights.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <p class="brand">BOAZ <span aria-hidden="true">|</span> WEBSITE INSIGHTS</p>
+      <button id="signout" class="link-btn" type="button" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <!-- Shown until a read-only API key is saved on this device -->
+    <section id="signin" class="panel signin" hidden>
+      <h1>Connect your GoatCounter account</h1>
+      <p>This page holds no statistics and no keys. Paste a GoatCounter API key that has only the <strong>Read statistics</strong> permission. It is stored in this browser only and is sent only to <code>aineboaz.goatcounter.com</code>.</p>
+      <form id="signin-form" class="stack" autocomplete="off">
+        <label for="token">API key</label>
+        <input id="token" name="token" type="password" inputmode="text" spellcheck="false" autocapitalize="off" required>
+        <label class="check"><input id="remember" type="checkbox" checked> Remember on this device</label>
+        <button class="btn" type="submit">Show my statistics</button>
+        <p id="signin-error" class="error" role="alert" hidden></p>
+      </form>
+      <details class="help">
+        <summary>How do I get a key?</summary>
+        <ol>
+          <li>Sign in at <a href="https://aineboaz.goatcounter.com" rel="noopener">aineboaz.goatcounter.com</a>.</li>
+          <li>Open your user menu (top right), then <strong>API</strong>.</li>
+          <li>Create a key, tick only <strong>Read statistics</strong>, and copy it here.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="toolbar">
+        <div class="ranges" role="group" aria-label="Date range">
+          <button type="button" data-range="today">Today</button>
+          <button type="button" data-range="7" aria-pressed="true">7 days</button>
+          <button type="button" data-range="30">30 days</button>
+          <button type="button" data-range="90">90 days</button>
+        </div>
+        <div class="status-line">
+          <span id="updated" class="muted">Not loaded yet</span>
+          <button id="refresh" class="link-btn" type="button">Refresh</button>
+        </div>
+      </div>
+      <p id="banner" class="banner" role="status" hidden></p>
+
+      <!-- A. Traffic overview -->
+      <section class="panel" aria-labelledby="h-overview">
+        <h2 id="h-overview">Traffic overview</h2>
+        <div class="tiles" id="tiles" data-state="loading"></div>
+        <p class="note">GoatCounter counts <em>visits</em>: one per person per page within 8 hours, not every page load.</p>
+      </section>
+
+      <!-- B. Trends -->
+      <section class="panel" aria-labelledby="h-trend">
+        <h2 id="h-trend">Visits over time</h2>
+        <div id="trend" class="chart" data-state="loading"></div>
+      </section>
+
+      <!-- H. Recent activity -->
+      <section class="panel" aria-labelledby="h-recent">
+        <h2 id="h-recent">Recent activity, by hour</h2>
+        <div id="recent" class="chart" data-state="loading"></div>
+      </section>
+
+      <div class="grid">
+        <!-- E. Pages -->
+        <section class="panel" aria-labelledby="h-pages">
+          <h2 id="h-pages">Popular pages</h2>
+          <div id="pages" data-state="loading"></div>
+        </section>
+        <!-- G. Interactions -->
+        <section class="panel" aria-labelledby="h-events">
+          <h2 id="h-events">Portfolio interactions</h2>
+          <div id="events" data-state="loading"></div>
+        </section>
+        <!-- D. Sources -->
+        <section class="panel" aria-labelledby="h-sources">
+          <h2 id="h-sources">Traffic sources</h2>
+          <div id="sources" data-state="loading"></div>
+        </section>
+        <!-- C. Geography -->
+        <section class="panel" aria-labelledby="h-geo">
+          <h2 id="h-geo">Countries</h2>
+          <div id="locations" data-state="loading"></div>
+          <p class="note">Country is estimated by GoatCounter from the visitor's network address, which it does not store. It is not a precise location.</p>
+        </section>
+        <!-- F. Browser and device -->
+        <section class="panel" aria-labelledby="h-browsers">
+          <h2 id="h-browsers">Browsers</h2>
+          <div id="browsers" data-state="loading"></div>
+        </section>
+        <section class="panel" aria-labelledby="h-systems">
+          <h2 id="h-systems">Operating systems</h2>
+          <div id="systems" data-state="loading"></div>
+        </section>
+        <section class="panel" aria-labelledby="h-sizes">
+          <h2 id="h-sizes">Device type (by screen width)</h2>
+          <div id="sizes" data-state="loading"></div>
+        </section>
+      </div>
+
+      <p class="foot muted">Data: GoatCounter API. Counts are anonymous aggregates; no individual visitors are identified. Full dashboard: <a href="https://aineboaz.goatcounter.com" rel="noopener">aineboaz.goatcounter.com</a>.</p>
+    </section>
+  </main>
+</body>
+</html>
